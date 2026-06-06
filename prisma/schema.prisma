@@ -1,0 +1,129 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model FeatureFlag {
+  id                String   @id @default(cuid())
+  name              String
+  key               String   @unique
+  description       String
+  environment       String   @default("production")
+  status            String   @default("Draft")
+  rolloutPercentage Int      @default(0)
+  targetAudience    String   @default("All users")
+  owner             String
+  riskLevel         String   @default("Low")
+  successMetric     String?
+  guardrailMetric   String?
+  variants          String   @default("[]")
+  targetingRules    String   @default("[]")
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  experiments    Experiment[]
+  events         Event[]
+  checklists     ReleaseChecklist[]
+  guardrailLinks GuardrailLink[]
+}
+
+model Experiment {
+  id                     String    @id @default(cuid())
+  name                   String
+  featureFlagId          String?
+  hypothesis             String
+  status                 String    @default("Draft")
+  primaryMetric          String
+  guardrailMetric        String?
+  variantSplit           String    @default("{}")
+  confidenceLevel        Float     @default(0)
+  sampleSize             Int       @default(0)
+  conversionRateControl  Float     @default(0)
+  conversionRateVariant  Float     @default(0)
+  lift                   Float     @default(0)
+  aiReadout              String?
+  recommendation         String?
+  owner                  String
+  startedAt              DateTime?
+  endedAt                DateTime?
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+
+  featureFlag FeatureFlag? @relation(fields: [featureFlagId], references: [id])
+  events      Event[]
+}
+
+model Guardrail {
+  id           String   @id @default(cuid())
+  name         String
+  metric       String
+  threshold    Float
+  currentValue Float    @default(0)
+  status       String   @default("Healthy")
+  owner        String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  links GuardrailLink[]
+}
+
+model GuardrailLink {
+  id            String  @id @default(cuid())
+  guardrailId   String
+  featureFlagId String?
+  experimentId  String?
+
+  guardrail   Guardrail    @relation(fields: [guardrailId], references: [id])
+  featureFlag FeatureFlag? @relation(fields: [featureFlagId], references: [id])
+}
+
+model Event {
+  id            String   @id @default(cuid())
+  eventName     String
+  userId        String
+  featureFlagId String?
+  experimentId  String?
+  variant       String?
+  environment   String   @default("production")
+  metadata      String   @default("{}")
+  createdAt     DateTime @default(now())
+
+  featureFlag FeatureFlag? @relation(fields: [featureFlagId], references: [id])
+  experiment  Experiment?  @relation(fields: [experimentId], references: [id])
+}
+
+model ReleaseChecklist {
+  id                   String   @id @default(cuid())
+  featureFlagId        String
+  owner                String
+  status               String   @default("In Progress")
+  items                String   @default("[]")
+  completionPercentage Int      @default(0)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  featureFlag FeatureFlag @relation(fields: [featureFlagId], references: [id])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actor      String
+  action     String
+  entityType String
+  entityId   String?
+  details    String
+  createdAt  DateTime @default(now())
+}
+
+model TeamMember {
+  id     String  @id @default(cuid())
+  name   String
+  email  String  @unique
+  role   String
+  team   String
+  active Boolean @default(true)
+}
