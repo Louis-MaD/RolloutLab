@@ -1,8 +1,10 @@
 import { db } from '@/lib/db'
 import Link from 'next/link'
-import { Plus, FlaskConical } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { StatusBadge } from '@/components/ui/status-badge'
 import { formatDistanceToNow } from 'date-fns'
+
+export const dynamic = 'force-dynamic'
 
 async function getExperiments() {
   return db.experiment.findMany({

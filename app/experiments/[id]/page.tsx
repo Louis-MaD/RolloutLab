@@ -7,6 +7,8 @@ import { ExperimentActions } from './experiment-actions'
 import { ExperimentCharts } from './experiment-charts'
 import { formatDistanceToNow } from 'date-fns'
 
+export const dynamic = 'force-dynamic'
+
 async function getExperiment(id: string) {
   const [experiment, auditLogs] = await Promise.all([
     db.experiment.findUnique({

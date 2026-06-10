@@ -1,9 +1,9 @@
 import { db } from '@/lib/db'
 import Link from 'next/link'
-import { Plus, Flag, Search } from 'lucide-react'
-import { StatusBadge } from '@/components/ui/status-badge'
-import { RiskBadge } from '@/components/ui/risk-badge'
+import { Plus } from 'lucide-react'
 import { FlagsClient } from './flags-client'
+
+export const dynamic = 'force-dynamic'
 
 async function getFlags() {
   return db.featureFlag.findMany({

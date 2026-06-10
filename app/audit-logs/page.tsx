@@ -2,6 +2,8 @@ import { db } from '@/lib/db'
 import { FileText, Flag, FlaskConical, Shield, Settings } from 'lucide-react'
 import { formatDistanceToNow, format } from 'date-fns'
 
+export const dynamic = 'force-dynamic'
+
 const actionConfig: Record<string, { label: string; color: string; bg: string }> = {
   'flag.created': { label: 'Created', color: 'text-emerald-400', bg: 'bg-emerald-900/30' },
   'flag.rollout_increased': { label: 'Rollout +', color: 'text-blue-400', bg: 'bg-blue-900/30' },

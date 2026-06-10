@@ -1,6 +1,8 @@
 import { db } from '@/lib/db'
-import { Shield, AlertTriangle, CheckCircle } from 'lucide-react'
+import { Shield, AlertTriangle } from 'lucide-react'
 import { StatusBadge } from '@/components/ui/status-badge'
+
+export const dynamic = 'force-dynamic'
 
 export default async function GuardrailsPage() {
   const guardrails = await db.guardrail.findMany({

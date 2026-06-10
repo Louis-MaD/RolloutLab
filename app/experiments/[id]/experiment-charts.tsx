@@ -9,7 +9,6 @@ import {
   Tooltip,
   ResponsiveContainer,
   Cell,
-  ReferenceLine,
 } from 'recharts'
 
 interface ExperimentChartsProps {
@@ -48,7 +47,7 @@ export function ExperimentCharts({
   return (
     <div className="space-y-4">
       <div className="h-52">
-        <ResponsiveContainer width="100%" height="100%">
+        <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 640, height: 208 }}>
           <BarChart data={data} margin={{ top: 5, right: 20, left: -15, bottom: 5 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" />
             <XAxis

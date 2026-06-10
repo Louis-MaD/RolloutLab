@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { Sparkles, CheckCircle, RotateCcw, Pause, Loader2 } from 'lucide-react'
+import { Sparkles, CheckCircle, RotateCcw, Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { RollbackModal } from '@/components/ui/rollback-modal'
 

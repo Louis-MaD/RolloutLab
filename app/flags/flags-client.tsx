@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Search, SlidersHorizontal, ArrowRight, ExternalLink } from 'lucide-react'
+import { Search, SlidersHorizontal, ArrowRight } from 'lucide-react'
 import { StatusBadge } from '@/components/ui/status-badge'
 import { RiskBadge } from '@/components/ui/risk-badge'
 

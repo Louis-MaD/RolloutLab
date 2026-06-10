@@ -17,6 +17,7 @@ COPY . .
 ENV DATABASE_URL="file:./dev.db"
 
 RUN npx prisma generate
+RUN npx prisma migrate deploy
 RUN npm run build
 
 # Production image, copy all the files and run next

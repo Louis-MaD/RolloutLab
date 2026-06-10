@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { TrendingUp, Pause, RotateCcw, ChevronDown } from 'lucide-react'
+import { TrendingUp, Pause, RotateCcw } from 'lucide-react'
 import { toast } from 'sonner'
 import { RollbackModal } from '@/components/ui/rollback-modal'
 

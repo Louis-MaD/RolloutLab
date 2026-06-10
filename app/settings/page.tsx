@@ -12,6 +12,21 @@ const sdkKeys: Record<string, string> = {
   development: 'rl_dev_sk_1a9b3c5d7e2f4a6b8c0d1e3f5a7b9c2d',
 }
 
+function Toggle({ enabled, onChange }: { enabled: boolean; onChange: (value: boolean) => void }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={enabled}
+      onClick={() => onChange(!enabled)}
+      className={`relative w-11 h-6 rounded-full transition-colors ${enabled ? 'bg-indigo-600' : 'bg-gray-700'}`}
+    >
+      <span
+        className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-all ${enabled ? 'left-6' : 'left-1'}`}
+      />
+    </button>
+  )
+}
+
 export default function SettingsPage() {
   const [showKeys, setShowKeys] = useState<Record<string, boolean>>({})
   const [confidenceThreshold, setConfidenceThreshold] = useState(95)
@@ -35,17 +50,6 @@ export default function SettingsPage() {
   const maskKey = (key: string) => {
     return key.slice(0, 12) + '•'.repeat(20) + key.slice(-4)
   }
-
-  const Toggle = ({ enabled, onChange }: { enabled: boolean; onChange: (v: boolean) => void }) => (
-    <button
-      onClick={() => onChange(!enabled)}
-      className={`relative w-11 h-6 rounded-full transition-colors ${enabled ? 'bg-indigo-600' : 'bg-gray-700'}`}
-    >
-      <span
-        className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-all ${enabled ? 'left-6' : 'left-1'}`}
-      />
-    </button>
-  )
 
   return (
     <div className="max-w-4xl mx-auto space-y-5">

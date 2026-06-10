@@ -1,7 +1,9 @@
 import { db } from '@/lib/db'
 import Link from 'next/link'
-import { CheckSquare, CheckCircle } from 'lucide-react'
+import { CheckCircle } from 'lucide-react'
 import { StatusBadge } from '@/components/ui/status-badge'
+
+export const dynamic = 'force-dynamic'
 
 interface ChecklistItem {
   label: string

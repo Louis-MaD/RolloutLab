@@ -9,14 +9,14 @@ import {
   Plus,
   ArrowRight,
   AlertTriangle,
-  CheckCircle,
-  Clock,
   Activity,
 } from 'lucide-react'
 import { StatusBadge } from '@/components/ui/status-badge'
 import { RiskBadge } from '@/components/ui/risk-badge'
 import { DashboardCharts } from './dashboard-charts'
 import { formatDistanceToNow } from 'date-fns'
+
+export const dynamic = 'force-dynamic'
 
 async function getDashboardData() {
   const [activeFlags, runningExperiments, guardrails, recentAuditLogs, experiments, flags] =

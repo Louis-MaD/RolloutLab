@@ -8,6 +8,8 @@ import { CodeBlock } from '@/components/ui/code-block'
 import { FlagActions } from './flag-actions'
 import { formatDistanceToNow } from 'date-fns'
 
+export const dynamic = 'force-dynamic'
+
 async function getFlag(id: string) {
   const [flag, auditLogs] = await Promise.all([
     db.featureFlag.findUnique({

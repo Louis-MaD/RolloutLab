@@ -1,8 +1,10 @@
 import { db } from '@/lib/db'
 import Link from 'next/link'
-import { Activity, AlertTriangle, CheckCircle, Eye, TrendingUp } from 'lucide-react'
+import { Activity, AlertTriangle, CheckCircle, Eye } from 'lucide-react'
 import { StatusBadge } from '@/components/ui/status-badge'
 import { RiskBadge } from '@/components/ui/risk-badge'
+
+export const dynamic = 'force-dynamic'
 
 function getHealthStatus(flag: { rolloutPercentage: number; riskLevel: string; status: string }): string {
   if (flag.status === 'Rolled Back') return 'Rolled Back'
